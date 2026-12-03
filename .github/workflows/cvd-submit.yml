@@ -18,7 +18,7 @@ jobs:
           TOKEN=$(curl -sS -m 30 -c cookies.txt -b cookies.txt https://www.ncsc.nl/api/form-token | jq -r .token)
           echo "$PAYLOAD" | base64 -d > body.json
           jq --arg t "$TOKEN" '._formToken=$t' body.json > final.json
-          curl -sS -m 60 -c cookies.txt -b cookies.txt -X POST https://www.ncsc.nl/api/en/webform/22879 \
+          curl -sS -m 60 -c cookies.txt -b cookies.txt -X POST https://www.ncsc.nl/api/en/webform/cvd \
             -H 'Content-Type: application/json' \
             -H 'Accept: application/json' \
             -H 'Origin: https://www.ncsc.nl' \
